@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{margin:0}
+  ::selection{background:#446D41;color:#F3EEE7}
+  input{font-family:inherit}
+  @keyframes pa-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes pa-fadein{from{opacity:0}to{opacity:1}}
+  @keyframes pa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes pa-spin{to{transform:rotate(360deg)}}
+  @keyframes pa-shimmer{0%{background-position:-360px 0}100%{background-position:360px 0}}
+  @keyframes pa-pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+  @keyframes pa-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+</style>
+</helmet>
+
+<div style="font-family:'Open Sans',sans-serif;min-height:100vh;background:{{ t.bg }};color:{{ t.ink }};-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;transition:background .45s ease,color .45s ease;position:relative">
+
+  <!-- ============ LOGIN ============ -->
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:radial-gradient(120% 90% at 50% 12%, #EFE7DB 0%, #E6DDCE 46%, #DED2BD 100%);position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(61,44,6,.05) 1px,transparent 1px);background-size:22px 22px;opacity:.6;pointer-events:none"></div>
+      <div style="position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(61,44,6,.10);pointer-events:none"></div>
+      <div style="position:relative;width:100%;max-width:392px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:pa-fade .8s ease both">
+        <img src="assets/unicorn-brown.svg" alt="" style="width:96px;height:auto;opacity:.92;animation:pa-float 6s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(61,44,6,.18))">
+        <div style="margin-top:34px;font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:.13em;font-size:27px;color:#3D2C06;line-height:1.05">PURÍSSIMA</div>
+        <div style="margin-top:7px;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.46em;font-size:11px;color:rgba(61,44,6,.62);padding-left:.46em">ANALYTICS</div>
+        <div style="margin-top:22px;width:34px;height:1px;background:rgba(61,44,6,.28)"></div>
+        <div style="margin-top:22px;font-size:13.5px;line-height:1.6;color:rgba(61,44,6,.6);max-width:300px">A nutrição é a base da vida.<br>Esta é a inteligência por trás dela.</div>
+
+        <div style="margin-top:34px;width:100%;display:flex;flex-direction:column;gap:12px">
+          <label style="display:block;text-align:left">
+            <span style="display:block;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.1em;font-size:10px;color:rgba(61,44,6,.55);margin-bottom:6px">E-MAIL CORPORATIVO</span>
+            <input type="email" value="{{ email }}" onInput="{{ onEmail }}" placeholder="nome@purissima.com.br" style="width:100%;height:48px;padding:0 16px;border:1px solid rgba(61,44,6,.18);border-radius:12px;background:#FBF8F3;color:#3D2C06;font-size:14.5px;outline:none" style-focus="border-color:#446D41;box-shadow:0 0 0 3px rgba(68,109,65,.16)">
+          </label>
+          <label style="display:block;text-align:left">
+            <span style="display:block;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.1em;font-size:10px;color:rgba(61,44,6,.55);margin-bottom:6px">SENHA</span>
+            <input type="password" value="{{ senha }}" onInput="{{ onSenha }}" placeholder="••••••••" style="width:100%;height:48px;padding:0 16px;border:1px solid rgba(61,44,6,.18);border-radius:12px;background:#FBF8F3;color:#3D2C06;font-size:14.5px;outline:none" style-focus="border-color:#446D41;box-shadow:0 0 0 3px rgba(68,109,65,.16)">
+          </label>
+          <button onClick="{{ doLogin }}" style="margin-top:6px;height:50px;border:none;border-radius:12px;background:#446D41;color:#F3EEE7;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.13em;font-size:12.5px;cursor:pointer;transition:transform .15s ease,background .2s ease;box-shadow:0 8px 20px rgba(68,109,65,.26)" style-hover="background:#3B5F39;transform:translateY(-1px)" style-active="transform:translateY(0)">ENTRAR</button>
+        </div>
+        <div style="margin-top:26px;display:flex;align-items:center;gap:7px;font-size:11.5px;color:rgba(61,44,6,.42)">
+          <span style="width:5px;height:5px;border-radius:50%;background:#446D41;display:inline-block"></span>
+          ACESSO RESTRITO · GESTÃO PURÍSSIMA
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ APP ============ -->
+  <sc-if value="{{ isApp }}">
+  <div style="min-height:100vh;display:flex;flex-direction:column">
+    <!-- HEADER -->
+    <header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:22px;height:64px;padding:0 28px;background:{{ t.headerBg }};backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid {{ t.line }};transition:background .45s ease,border-color .45s ease">
+      <div style="display:flex;align-items:center;gap:11px;cursor:pointer" onClick="{{ goDash }}">
+        <img src="assets/unicorn-brown.svg" alt="" style="width:22px;height:22px;{{ t.uniFilter }}">
+        <sc-if value="{{ isLightTheme }}" hint-placeholder-val="{{ true }}"><img src="assets/logo-dark.svg" alt="Puríssima" style="height:14px;width:auto;display:block"></sc-if>
+        <sc-if value="{{ isDarkTheme }}"><img src="assets/logo-light.svg" alt="Puríssima" style="height:14px;width:auto;display:block"></sc-if>
+        <span style="font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.34em;font-size:9.5px;color:{{ t.inkFaint }};padding-left:2px;border-left:1px solid {{ t.line }};margin-left:4px;padding-left:11px">ANALYTICS</span>
+      </div>
+
+      <nav style="display:flex;gap:4px;margin-left:8px">
+        <button onClick="{{ goDash }}" style="border:none;background:{{ navDashBg }};color:{{ navDashInk }};font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.09em;font-size:11px;padding:8px 14px;border-radius:9px;cursor:pointer;transition:all .2s">VISÃO GERAL</button>
+        <button onClick="{{ goChat }}" style="border:none;background:{{ navChatBg }};color:{{ navChatInk }};font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.09em;font-size:11px;padding:8px 14px;border-radius:9px;cursor:pointer;transition:all .2s">CONVERSA</button>
+      </nav>
+
+      <div style="flex:1"></div>
+
+      <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:{{ t.inkSoft }}">
+        <span style="width:6px;height:6px;border-radius:50%;background:#6DAE68;box-shadow:0 0 0 3px rgba(109,174,104,.22)"></span>
+        ATUALIZADO HOJE ÀS 14:00
+      </div>
+
+      <button onClick="{{ goInsight }}" title="Resumo do dia" style="position:relative;width:38px;height:38px;border-radius:10px;border:1px solid {{ t.line }};background:transparent;color:{{ t.inkSoft }};cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s" style-hover="border-color:{{ t.lineStrong }};color:{{ t.ink }}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        <span style="position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#B21F32;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid {{ t.headerBgSolid }}">2</span>
+      </button>
+
+      <button onClick="{{ toggleTheme }}" title="Alternar tema" style="width:38px;height:38px;border-radius:10px;border:1px solid {{ t.line }};background:transparent;color:{{ t.inkSoft }};cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s" style-hover="border-color:{{ t.lineStrong }};color:{{ t.ink }}">
+        <span style="font-family:'Montserrat';font-weight:700;font-size:13px">{{ themeIcon }}</span>
+      </button>
+
+      <div style="display:flex;align-items:center;gap:9px;padding-left:14px;margin-left:2px;border-left:1px solid {{ t.line }}">
+        <div style="width:32px;height:32px;border-radius:50%;background:{{ t.terra }};color:#F3EEE7;display:flex;align-items:center;justify-content:center;font-family:'Montserrat';font-weight:700;font-size:12px;letter-spacing:.02em">MR</div>
+      </div>
+    </header>
+
+    <!-- ===== DASHBOARD ===== -->
+    <sc-if value="{{ isDashboard }}">
+    <main style="flex:1;animation:pa-fadein .4s ease">
+      <!-- title + filters -->
+      <div style="max-width:1320px;margin:0 auto;padding:30px 28px 8px;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h1 style="font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:.04em;font-size:24px;color:{{ t.ink }}">PAGAMENTOS &amp; CONVERSÃO</h1>
+          <p style="margin-top:5px;font-size:13.5px;color:{{ t.inkSoft }}">Funil de aquisição · anamnese → pedido → cobrança → assinatura</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <!-- período -->
+          <div style="position:relative">
+            <span style="display:block;font-family:'Montserrat';font-weight:600;letter-spacing:.1em;font-size:9.5px;color:{{ t.inkFaint }};margin-bottom:6px">PERÍODO</span>
+            <button onClick="{{ togglePeriod }}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 13px;border-radius:11px;border:1px solid {{ t.line }};background:{{ t.card }};color:{{ t.ink }};font-family:'Montserrat';font-weight:600;letter-spacing:.06em;font-size:11px;cursor:pointer;transition:all .2s;min-width:118px" style-hover="border-color:{{ t.lineStrong }}">
+              <span style="flex:1;text-align:left">{{ d.periodLabel }}</span>
+              <span style="font-size:9px;color:{{ t.inkFaint }}">▾</span>
+            </button>
+            <sc-if value="{{ menuPeriod }}">
+              <div style="position:absolute;top:72px;left:0;z-index:50;min-width:160px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:12px;box-shadow:{{ t.menuShadow }};padding:6px;animation:pa-fade .16s ease both">
+                <sc-for list="{{ periodOpts }}" as="opt" hint-placeholder-count="4">
+                  <div onClick="{{ opt.onClick }}" style="display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:8px;font-family:'Montserrat';font-weight:600;letter-spacing:.05em;font-size:11px;color:{{ opt.ink }};background:{{ opt.bg }};cursor:pointer" style-hover="background:{{ t.hoverBg }}">{{ opt.label }}<span style="color:#446D41">{{ opt.check }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <!-- plano -->
+          <div style="position:relative">
+            <span style="display:block;font-family:'Montserrat';font-weight:600;letter-spacing:.1em;font-size:9.5px;color:{{ t.inkFaint }};margin-bottom:6px">PLANO</span>
+            <button onClick="{{ togglePlan }}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 13px;border-radius:11px;border:1px solid {{ t.line }};background:{{ t.card }};color:{{ t.ink }};font-family:'Montserrat';font-weight:600;letter-spacing:.06em;font-size:11px;cursor:pointer;transition:all .2s;min-width:148px" style-hover="border-color:{{ t.lineStrong }}">
+              <span style="flex:1;text-align:left">{{ d.planLabel }}</span>
+              <span style="font-size:9px;color:{{ t.inkFaint }}">▾</span>
+            </button>
+            <sc-if value="{{ menuPlan }}">
+              <div style="position:absolute;top:72px;right:0;z-index:50;min-width:180px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:12px;box-shadow:{{ t.menuShadow }};padding:6px;animation:pa-fade .16s ease both">
+                <sc-for list="{{ planOpts }}" as="opt" hint-placeholder-count="4">
+                  <div onClick="{{ opt.onClick }}" style="display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:8px;font-family:'Montserrat';font-weight:600;letter-spacing:.05em;font-size:11px;color:{{ opt.ink }};background:{{ opt.bg }};cursor:pointer" style-hover="background:{{ t.hoverBg }}">{{ opt.label }}<span style="color:#446D41">{{ opt.check }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <button onClick="{{ runExport }}" style="height:40px;padding:0 16px;border-radius:11px;border:none;background:#446D41;color:#F3EEE7;font-family:'Montserrat';font-weight:700;letter-spacing:.1em;font-size:10.5px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;box-shadow:0 6px 16px rgba(68,109,65,.22)" style-hover="background:#3B5F39;transform:translateY(-1px)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            EXPORTAR EXCEL
+          </button>
+        </div>
+      </div>
+
+      <!-- content grid -->
+      <div style="max-width:1320px;margin:0 auto;padding:14px 28px 56px;opacity:{{ gridOpacity }};transition:opacity .42s ease">
+
+        <!-- KPI ROW -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+
+          <!-- Tentativas -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:20px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s,transform .2s" style-hover="transform:translateY(-2px)">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.09em;font-size:10px;color:{{ t.inkSoft }}">TENTATIVAS ÚNICAS</span>
+              <span style="font-family:'Montserrat';font-weight:600;font-size:9px;letter-spacing:.08em;color:{{ t.inkFaint }};border:1px solid {{ t.line }};padding:2px 6px;border-radius:6px">{{ d.periodTag }}</span>
+            </div>
+            <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="height:46px;margin-top:14px;border-radius:8px;background:{{ t.sk }};background-size:720px 100%;animation:pa-shimmer 1.3s infinite linear"></div></sc-if>
+            <sc-if value="{{ loaded }}">
+              <div style="margin-top:12px;font-family:'Open Sans';font-weight:700;font-size:42px;line-height:1;letter-spacing:-.02em;color:{{ t.ink }}">{{ d.tentFmt }}</div>
+              <div style="margin-top:10px;display:flex;align-items:center;gap:7px">
+                <span style="display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:700;color:#446D41">▲ {{ d.vsFmt }}</span>
+                <span style="font-size:12px;color:{{ t.inkFaint }}">{{ d.vsLabel }}</span>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- Aprovadas -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:20px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s,transform .2s" style-hover="transform:translateY(-2px)">
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.09em;font-size:10px;color:{{ t.inkSoft }}">APROVADAS</span>
+            <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="height:46px;margin-top:14px;border-radius:8px;background:{{ t.sk }};background-size:720px 100%;animation:pa-shimmer 1.3s infinite linear"></div></sc-if>
+            <sc-if value="{{ loaded }}">
+              <div style="margin-top:12px;display:flex;align-items:baseline;gap:10px">
+                <span style="font-family:'Open Sans';font-weight:700;font-size:42px;line-height:1;letter-spacing:-.02em;color:{{ t.ink }}">{{ d.aprovFmt }}</span>
+                <span style="font-family:'Open Sans';font-weight:700;font-size:16px;color:#446D41">{{ d.convFmt }}</span>
+              </div>
+              <div style="margin-top:13px;height:6px;border-radius:4px;background:{{ t.track }};overflow:hidden">
+                <div style="height:100%;border-radius:4px;background:linear-gradient(90deg,#446D41,#6DAE68);width:{{ d.convW }};transition:width .6s cubic-bezier(.22,.61,.36,1)"></div>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- Recusadas -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:20px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s,transform .2s;cursor:pointer" style-hover="transform:translateY(-2px);border-color:{{ t.lineStrong }}" onClick="{{ openRecusa }}">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.09em;font-size:10px;color:{{ t.inkSoft }}">RECUSADAS · SEM COMPRA</span>
+              <span style="font-size:10px;color:{{ t.inkFaint }}">DETALHAR →</span>
+            </div>
+            <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="height:46px;margin-top:14px;border-radius:8px;background:{{ t.sk }};background-size:720px 100%;animation:pa-shimmer 1.3s infinite linear"></div></sc-if>
+            <sc-if value="{{ loaded }}">
+              <div style="margin-top:12px;font-family:'Open Sans';font-weight:700;font-size:42px;line-height:1;letter-spacing:-.02em;color:{{ t.ink }}">{{ d.recusFmt }}</div>
+              <div style="margin-top:10px;display:flex;align-items:center;gap:7px">
+                <span style="display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:700;color:#B21F32">▲ {{ d.recusVs }}</span>
+                <span style="font-size:12px;color:{{ t.inkFaint }}">{{ d.vsLabel }}</span>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- LTV -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:20px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s,transform .2s" style-hover="transform:translateY(-2px)">
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.09em;font-size:10px;color:{{ t.inkSoft }}">LTV MÉDIO / CLIENTE</span>
+            <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div style="height:46px;margin-top:14px;border-radius:8px;background:{{ t.sk }};background-size:720px 100%;animation:pa-shimmer 1.3s infinite linear"></div></sc-if>
+            <sc-if value="{{ loaded }}">
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+                <div>
+                  <div style="margin-top:12px;font-family:'Open Sans';font-weight:700;font-size:34px;line-height:1;letter-spacing:-.02em;color:{{ t.ink }}">{{ d.ltvFmt }}</div>
+                  <div style="margin-top:10px;display:flex;align-items:center;gap:6px"><span style="font-size:12px;font-weight:700;color:#446D41">▲ {{ d.ltvVs }}</span><span style="font-size:11.5px;color:{{ t.inkFaint }}">12 meses</span></div>
+                </div>
+                <svg viewBox="0 0 120 40" width="104" height="36" preserveAspectRatio="none" style="overflow:visible;flex:none">
+                  <path d="{{ d.sparkLtvArea }}" style="fill:{{ t.sparkFill }};stroke:none"></path>
+                  <path d="{{ d.sparkLtv }}" style="fill:none;stroke:#446D41;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+                </svg>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- SECOND ROW: funnel + motivos + conversao -->
+        <div style="margin-top:16px;display:grid;grid-template-columns:1.35fr 1fr;gap:16px">
+
+          <!-- Funil -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:22px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <div>
+                <h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.07em;font-size:12px;color:{{ t.ink }}">FUNIL DE AQUISIÇÃO</h3>
+                <p style="margin-top:3px;font-size:12px;color:{{ t.inkFaint }}">Da anamnese à assinatura ativa</p>
+              </div>
+              <button onClick="{{ openFunil }}" style="border:1px solid {{ t.line }};background:transparent;color:{{ t.inkSoft }};font-family:'Montserrat';font-weight:600;letter-spacing:.07em;font-size:9.5px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:all .2s" style-hover="border-color:{{ t.lineStrong }};color:{{ t.ink }}">DRILL-DOWN →</button>
+            </div>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:11px">
+              <sc-for list="{{ d.funil }}" as="f" hint-placeholder-count="4">
+                <div>
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px">
+                    <span style="font-family:'Montserrat';font-weight:600;letter-spacing:.06em;font-size:11px;color:{{ t.ink }}">{{ f.k }}</span>
+                    <span style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Open Sans';font-weight:700;font-size:15px;color:{{ t.ink }}">{{ f.vFmt }}</span><span style="font-size:11.5px;color:{{ t.inkFaint }};min-width:38px;text-align:right">{{ f.pct }}</span></span>
+                  </div>
+                  <div style="height:13px;border-radius:7px;background:{{ t.track }};overflow:hidden">
+                    <div style="height:100%;border-radius:7px;background:{{ f.color }};width:{{ f.w }};transition:width .7s cubic-bezier(.22,.61,.36,1)"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- Conversão donut -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:22px;box-shadow:{{ t.shadow }};display:flex;flex-direction:column;transition:background .45s,border-color .45s">
+            <h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.07em;font-size:12px;color:{{ t.ink }}">CONVERSÃO GLOBAL</h3>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:150px">
+              <svg width="170" height="170" viewBox="0 0 130 130">
+                <circle cx="65" cy="65" r="52" style="fill:none;stroke:{{ t.track }};stroke-width:12"></circle>
+                <circle cx="65" cy="65" r="52" transform="rotate(-90 65 65)" style="fill:none;stroke:url(#cg);stroke-width:12;stroke-linecap:round;stroke-dasharray:{{ d.convDash }};transition:stroke-dasharray .8s cubic-bezier(.22,.61,.36,1)"></circle>
+                <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#446D41"></stop><stop offset="1" stop-color="#6DAE68"></stop></linearGradient></defs>
+              </svg>
+              <div style="position:absolute;text-align:center">
+                <div style="font-family:'Open Sans';font-weight:700;font-size:34px;letter-spacing:-.02em;color:{{ t.ink }}">{{ d.convFmt }}</div>
+                <div style="font-family:'Montserrat';font-weight:600;letter-spacing:.08em;font-size:9.5px;color:{{ t.inkFaint }};margin-top:2px">APROVAÇÃO</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;text-align:center;padding:9px 4px;border-radius:10px;background:{{ t.track }}"><div style="font-family:'Open Sans';font-weight:700;font-size:15px;color:#446D41">{{ d.aprovFmt }}</div><div style="font-size:9.5px;letter-spacing:.06em;font-family:'Montserrat';font-weight:600;color:{{ t.inkFaint }};margin-top:2px">APROVADAS</div></div>
+              <div style="flex:1;text-align:center;padding:9px 4px;border-radius:10px;background:{{ t.track }}"><div style="font-family:'Open Sans';font-weight:700;font-size:15px;color:#B21F32">{{ d.recusFmt }}</div><div style="font-size:9.5px;letter-spacing:.06em;font-family:'Montserrat';font-weight:600;color:{{ t.inkFaint }};margin-top:2px">RECUSADAS</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THIRD ROW: motivos + planos + tentativas/cliente -->
+        <div style="margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr 0.9fr;gap:16px">
+
+          <!-- Motivos -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:22px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.07em;font-size:12px;color:{{ t.ink }}">MOTIVOS DE RECUSA</h3>
+              <button onClick="{{ runExport }}" style="border:none;background:transparent;color:{{ t.inkFaint }};font-family:'Montserrat';font-weight:600;letter-spacing:.07em;font-size:9.5px;cursor:pointer;transition:color .2s" style-hover="color:#446D41">EXPORTAR EXCEL</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{ d.motivos }}" as="m" hint-placeholder-count="5">
+                <div>
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px">
+                    <span style="font-size:12.5px;color:{{ t.ink }}">{{ m.label }}</span>
+                    <span style="display:flex;align-items:baseline;gap:9px"><span style="font-size:11.5px;color:{{ t.inkFaint }}">{{ m.countFmt }}</span><span style="font-family:'Open Sans';font-weight:700;font-size:13px;color:{{ t.ink }};min-width:40px;text-align:right">{{ m.pct }}</span></span>
+                  </div>
+                  <div style="height:9px;border-radius:5px;background:{{ t.track }};overflow:hidden">
+                    <div style="height:100%;border-radius:5px;background:{{ m.color }};width:{{ m.w }};transition:width .7s cubic-bezier(.22,.61,.36,1)"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- Planos -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:22px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s">
+            <h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.07em;font-size:12px;color:{{ t.ink }};margin-bottom:16px">PLANOS MAIS VENDIDOS</h3>
+            <div style="display:flex;flex-direction:column;gap:3px">
+              <sc-for list="{{ d.planos }}" as="p" hint-placeholder-count="6">
+                <div style="display:flex;align-items:center;gap:12px;padding:8px 6px;border-radius:9px;transition:background .2s" style-hover="background:{{ t.hoverBg }}">
+                  <span style="font-family:'Open Sans';font-weight:700;font-size:12px;color:{{ t.inkFaint }};width:16px">{{ p.rank }}</span>
+                  <span style="width:8px;height:8px;border-radius:2px;background:{{ p.color }};flex:none"></span>
+                  <span style="flex:1;font-size:12.5px;color:{{ t.ink }};line-height:1.2">{{ p.name }}</span>
+                  <span style="font-family:'Open Sans';font-weight:700;font-size:12.5px;color:{{ t.ink }}">{{ p.share }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- Tentativas por cliente -->
+          <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:22px;box-shadow:{{ t.shadow }};transition:background .45s,border-color .45s">
+            <h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.07em;font-size:12px;color:{{ t.ink }};margin-bottom:4px">TENTATIVAS / CLIENTE</h3>
+            <p style="font-size:11.5px;color:{{ t.inkFaint }};margin-bottom:16px">Distribuição de retentativas</p>
+            <div style="display:flex;flex-direction:column;gap:13px">
+              <sc-for list="{{ d.retent }}" as="r" hint-placeholder-count="4">
+                <div>
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px">
+                    <span style="font-family:'Montserrat';font-weight:600;letter-spacing:.05em;font-size:10.5px;color:{{ t.ink }}">{{ r.k }}</span>
+                    <span style="font-family:'Open Sans';font-weight:700;font-size:12.5px;color:{{ t.ink }}">{{ r.pct }}</span>
+                  </div>
+                  <div style="height:8px;border-radius:5px;background:{{ t.track }};overflow:hidden">
+                    <div style="height:100%;border-radius:5px;background:{{ r.color }};width:{{ r.w }};transition:width .7s cubic-bezier(.22,.61,.36,1)"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    </sc-if>
+
+    <!-- ===== DETAIL / DRILL-DOWN ===== -->
+    <sc-if value="{{ isDetail }}">
+    <main style="flex:1;animation:pa-fadein .4s ease">
+      <div style="max-width:1160px;margin:0 auto;padding:26px 28px 56px">
+        <button onClick="{{ goDash }}" style="border:none;background:transparent;color:{{ t.inkSoft }};font-family:'Montserrat';font-weight:600;letter-spacing:.07em;font-size:10.5px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;margin-bottom:16px" style-hover="color:{{ t.ink }}">← VISÃO GERAL</button>
+
+        <div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px">
+          <div style="flex:1;min-width:240px">
+            <span style="font-family:'Montserrat';font-weight:600;letter-spacing:.12em;font-size:10px;color:{{ t.inkFaint }}">DRILL-DOWN</span>
+            <h1 style="margin-top:5px;font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:.03em;font-size:25px;color:{{ t.ink }}">{{ detailTitle }}</h1>
+          </div>
+          <!-- área anamnese filter -->
+          <div style="position:relative">
+            <span style="display:block;font-family:'Montserrat';font-weight:600;letter-spacing:.1em;font-size:9.5px;color:{{ t.inkFaint }};margin-bottom:6px">ÁREA DA ANAMNESE</span>
+            <button onClick="{{ toggleArea }}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 13px;border-radius:11px;border:1px solid {{ t.line }};background:{{ t.card }};color:{{ t.ink }};font-family:'Montserrat';font-weight:600;letter-spacing:.06em;font-size:11px;cursor:pointer;min-width:170px;transition:all .2s" style-hover="border-color:{{ t.lineStrong }}">
+              <span style="flex:1;text-align:left">{{ d.areaLabel }}</span><span style="font-size:9px;color:{{ t.inkFaint }}">▾</span>
+            </button>
+            <sc-if value="{{ menuArea }}">
+              <div style="position:absolute;top:72px;right:0;z-index:50;min-width:200px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:12px;box-shadow:{{ t.menuShadow }};padding:6px;animation:pa-fade .16s ease both">
+                <sc-for list="{{ areaOpts }}" as="opt" hint-placeholder-count="6">
+                  <div onClick="{{ opt.onClick }}" style="display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:8px;font-family:'Montserrat';font-weight:600;letter-spacing:.05em;font-size:11px;color:{{ opt.ink }};background:{{ opt.bg }};cursor:pointer" style-hover="background:{{ t.hoverBg }}">{{ opt.label }}<span style="color:#446D41">{{ opt.check }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position:relative">
+            <span style="display:block;font-family:'Montserrat';font-weight:600;letter-spacing:.1em;font-size:9.5px;color:{{ t.inkFaint }};margin-bottom:6px">PLANO</span>
+            <button onClick="{{ togglePlan }}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 13px;border-radius:11px;border:1px solid {{ t.line }};background:{{ t.card }};color:{{ t.ink }};font-family:'Montserrat';font-weight:600;letter-spacing:.06em;font-size:11px;cursor:pointer;min-width:148px;transition:all .2s" style-hover="border-color:{{ t.lineStrong }}">
+              <span style="flex:1;text-align:left">{{ d.planLabel }}</span><span style="font-size:9px;color:{{ t.inkFaint }}">▾</span>
+            </button>
+            <sc-if value="{{ menuPlan }}">
+              <div style="position:absolute;top:72px;right:0;z-index:50;min-width:180px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:12px;box-shadow:{{ t.menuShadow }};padding:6px;animation:pa-fade .16s ease both">
+                <sc-for list="{{ planOpts }}" as="opt" hint-placeholder-count="4">
+                  <div onClick="{{ opt.onClick }}" style="display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:8px;font-family:'Montserrat';font-weight:600;letter-spacing:.05em;font-size:11px;color:{{ opt.ink }};background:{{ opt.bg }};cursor:pointer" style-hover="background:{{ t.hoverBg }}">{{ opt.label }}<span style="color:#446D41">{{ opt.check }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <button onClick="{{ runExport }}" style="height:40px;padding:0 16px;border-radius:11px;border:none;background:#446D41;color:#F3EEE7;font-family:'Montserrat';font-weight:700;letter-spacing:.1em;font-size:10.5px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s" style-hover="background:#3B5F39">EXPORTAR EXCEL</button>
+        </div>
+
+        <!-- big chart -->
+        <div style="background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:26px;box-shadow:{{ t.shadow }};opacity:{{ gridOpacity }};transition:opacity .42s ease,background .45s">
+          <div style="display:flex;align-items:flex-end;gap:18px;height:230px;padding-top:10px">
+            <sc-for list="{{ d.detailBars }}" as="b" hint-placeholder-count="5">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:default">
+                <span style="font-family:'Open Sans';font-weight:700;font-size:14px;color:{{ t.ink }};margin-bottom:8px">{{ b.pct }}</span>
+                <div style="width:100%;max-width:74px;border-radius:9px 9px 0 0;background:{{ b.color }};height:{{ b.h }};transform-origin:bottom;transition:height .7s cubic-bezier(.22,.61,.36,1)" style-hover="filter:brightness(1.08)"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:18px;margin-top:12px;border-top:1px solid {{ t.line }};padding-top:12px">
+            <sc-for list="{{ d.detailBars }}" as="b" hint-placeholder-count="5">
+              <span style="flex:1;text-align:center;font-size:11.5px;color:{{ t.inkSoft }};line-height:1.3">{{ b.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- table -->
+        <div style="margin-top:16px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;overflow:hidden;box-shadow:{{ t.shadow }};opacity:{{ gridOpacity }};transition:opacity .42s ease,background .45s">
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:14px 22px;background:{{ t.thead }};border-bottom:1px solid {{ t.line }}">
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.08em;font-size:10px;color:{{ t.inkSoft }}">{{ detailColLabel }}</span>
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.08em;font-size:10px;color:{{ t.inkSoft }};text-align:right">TENTATIVAS</span>
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.08em;font-size:10px;color:{{ t.inkSoft }};text-align:right">% DO TOTAL</span>
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.08em;font-size:10px;color:{{ t.inkSoft }};text-align:right">VS. ANTERIOR</span>
+          </div>
+          <sc-for list="{{ d.detailRows }}" as="row" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:14px 22px;border-bottom:1px solid {{ t.line }};transition:background .2s" style-hover="background:{{ t.hoverBg }}">
+              <span style="display:flex;align-items:center;gap:10px;font-size:13px;color:{{ t.ink }}"><span style="width:8px;height:8px;border-radius:2px;background:{{ row.color }};flex:none"></span>{{ row.label }}</span>
+              <span style="text-align:right;font-family:'Open Sans';font-weight:700;font-size:13px;color:{{ t.ink }}">{{ row.count }}</span>
+              <span style="text-align:right;font-size:13px;color:{{ t.inkSoft }}">{{ row.pct }}</span>
+              <span style="text-align:right;font-weight:700;font-size:13px;color:{{ row.deltaColor }}">{{ row.delta }}</span>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding:14px 22px;background:{{ t.thead }}">
+            <span style="font-family:'Montserrat';font-weight:700;letter-spacing:.06em;font-size:11px;color:{{ t.ink }}">TOTAL</span>
+            <span style="text-align:right;font-family:'Open Sans';font-weight:700;font-size:13px;color:{{ t.ink }}">{{ d.detailTotal }}</span>
+            <span style="text-align:right;font-size:13px;color:{{ t.inkSoft }}">100,0%</span>
+            <span style="text-align:right"></span>
+          </div>
+        </div>
+      </div>
+    </main>
+    </sc-if>
+
+    <!-- ===== CHAT / NL QUERY ===== -->
+    <sc-if value="{{ isChat }}">
+    <main style="flex:1;animation:pa-fadein .4s ease">
+      <div style="max-width:840px;margin:0 auto;padding:46px 28px 56px">
+        <div style="text-align:center;margin-bottom:30px">
+          <img src="assets/unicorn-brown.svg" alt="" style="width:40px;height:40px;opacity:.5;{{ t.uniFilter }}">
+          <h1 style="margin-top:16px;font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:.03em;font-size:26px;color:{{ t.ink }}">PERGUNTE AOS SEUS DADOS</h1>
+          <p style="margin-top:8px;font-size:14px;color:{{ t.inkSoft }}">Em linguagem natural. A Puríssima responde com números e gráfico.</p>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;background:{{ t.card }};border:1px solid {{ t.lineStrong }};border-radius:15px;padding:8px 8px 8px 18px;box-shadow:{{ t.shadow }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ t.inkFaint }}" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+          <input value="{{ chatQuery }}" onInput="{{ onChatInput }}" placeholder="Pergunte sobre seus dados…" style="flex:1;border:none;background:transparent;outline:none;font-size:15px;color:{{ t.ink }};height:40px">
+          <button onClick="{{ askChat }}" style="height:42px;padding:0 20px;border:none;border-radius:11px;background:#446D41;color:#F3EEE7;font-family:'Montserrat';font-weight:700;letter-spacing:.1em;font-size:11px;cursor:pointer;transition:all .2s" style-hover="background:#3B5F39">PERGUNTAR</button>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ chatChips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onClick }}" style="border:1px solid {{ t.line }};background:{{ t.card }};color:{{ t.inkSoft }};font-size:12px;padding:7px 13px;border-radius:20px;cursor:pointer;transition:all .2s" style-hover="border-color:{{ t.lineStrong }};color:{{ t.ink }}">{{ c.label }}</button>
+          </sc-for>
+        </div>
+
+        <!-- answer -->
+        <sc-if value="{{ chatThinking }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:26px;display:flex;align-items:center;gap:11px;color:{{ t.inkSoft }};font-size:13.5px;animation:pa-fadein .3s">
+            <span style="width:16px;height:16px;border:2px solid {{ t.line }};border-top-color:#446D41;border-radius:50%;display:inline-block;animation:pa-spin .8s linear infinite"></span>
+            Analisando 34.812 tentativas…
+          </div>
+        </sc-if>
+        <sc-if value="{{ chatAnswered }}">
+          <div style="margin-top:26px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:16px;padding:24px;box-shadow:{{ t.shadow }};animation:pa-fade .4s ease both">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
+              <span style="width:22px;height:22px;border-radius:50%;background:#446D41;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">P</span>
+              <span style="font-family:'Montserrat';font-weight:600;letter-spacing:.06em;font-size:10.5px;color:{{ t.inkFaint }}">RESPOSTA · JUNHO/2026</span>
+            </div>
+            <p style="font-size:16px;line-height:1.65;color:{{ t.ink }};max-width:62ch">Em junho, <strong style="font-weight:700">4.318 tentativas</strong> foram recusadas por <strong style="font-weight:700">saldo insuficiente</strong> — o equivalente a <strong style="font-weight:700;color:#B21F32">41% de todas as recusas</strong> do mês. O volume <strong style="font-weight:700;color:#B21F32">subiu 18%</strong> ante maio, concentrado nos dias 5 e 20 (datas de cobrança recorrente).</p>
+            <div style="margin-top:20px;display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:8px">
+              <sc-for list="{{ chatBars }}" as="b" hint-placeholder-count="6">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+                  <span style="font-size:10.5px;color:{{ t.inkFaint }};margin-bottom:6px">{{ b.v }}</span>
+                  <div style="width:100%;max-width:46px;border-radius:6px 6px 0 0;background:{{ b.color }};height:{{ b.h }};transition:height .7s cubic-bezier(.22,.61,.36,1)"></div>
+                  <span style="font-size:10px;color:{{ t.inkSoft }};margin-top:7px">{{ b.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid {{ t.line }};padding-top:16px">
+              <span style="font-size:11.5px;color:{{ t.inkFaint }}">Recusas por saldo insuficiente · jan–jun 2026</span>
+              <button onClick="{{ runExport }}" style="border:1px solid {{ t.line }};background:transparent;color:{{ t.ink }};font-family:'Montserrat';font-weight:600;letter-spacing:.08em;font-size:10px;padding:8px 13px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s" style-hover="border-color:#446D41;color:#446D41">EXPORTAR EXCEL</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </main>
+    </sc-if>
+
+    <!-- ===== INSIGHT ===== -->
+    <sc-if value="{{ isInsight }}">
+    <main style="flex:1;animation:pa-fadein .4s ease">
+      <div style="max-width:760px;margin:0 auto;padding:34px 28px 56px">
+        <div style="margin-bottom:22px">
+          <span style="font-family:'Montserrat';font-weight:600;letter-spacing:.12em;font-size:10px;color:{{ t.inkFaint }}">ALERTAS PROATIVOS</span>
+          <h1 style="margin-top:5px;font-family:'Montserrat',sans-serif;font-weight:800;letter-spacing:.03em;font-size:25px;color:{{ t.ink }}">RESUMO DO DIA</h1>
+          <p style="margin-top:6px;font-size:13.5px;color:{{ t.inkSoft }}">Enviado às 14:00 · também via WhatsApp da gestão</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <!-- alert card 1 (negative) -->
+          <div style="display:flex;gap:14px;background:{{ t.card }};border:1px solid {{ t.line }};border-left:3px solid #B21F32;border-radius:14px;padding:20px;box-shadow:{{ t.shadow }}">
+            <span style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(178,31,50,.12);color:#B21F32;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px">!</span>
+            <div style="flex:1">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.04em;font-size:14px;color:{{ t.ink }}">RECUSAS POR SALDO INSUFICIENTE</h3><span style="font-size:11px;color:{{ t.inkFaint }};white-space:nowrap">há 2 min</span></div>
+              <p style="margin-top:7px;font-size:14px;line-height:1.6;color:{{ t.inkSoft }}">Subiram <strong style="color:#B21F32;font-weight:700">40%</strong> nas últimas 24h, puxadas pela cobrança recorrente do dia 20. Representam hoje <strong style="color:{{ t.ink }};font-weight:700">152 de 372</strong> recusas.</p>
+              <button onClick="{{ openRecusa }}" style="margin-top:12px;border:1px solid {{ t.line }};background:transparent;color:{{ t.ink }};font-family:'Montserrat';font-weight:600;letter-spacing:.07em;font-size:10px;padding:8px 13px;border-radius:9px;cursor:pointer;transition:all .2s" style-hover="border-color:{{ t.lineStrong }}">VER DETALHE →</button>
+            </div>
+          </div>
+          <!-- alert card 2 (positive) -->
+          <div style="display:flex;gap:14px;background:{{ t.card }};border:1px solid {{ t.line }};border-left:3px solid #446D41;border-radius:14px;padding:20px;box-shadow:{{ t.shadow }}">
+            <span style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(68,109,65,.14);color:#446D41;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <div style="flex:1">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.04em;font-size:14px;color:{{ t.ink }}">PLANO TRIMESTRAL EM ALTA</h3><span style="font-size:11px;color:{{ t.inkFaint }};white-space:nowrap">há 2 min</span></div>
+              <p style="margin-top:7px;font-size:14px;line-height:1.6;color:{{ t.inkSoft }}">O <strong style="color:{{ t.ink }};font-weight:700">Premium Trimestral</strong> foi o mais vendido hoje (<strong style="color:#446D41;font-weight:700">21%</strong> dos pedidos) e elevou o LTV médio para <strong style="color:{{ t.ink }};font-weight:700">R$ 1.480</strong>.</p>
+            </div>
+          </div>
+          <!-- alert card 3 (attention) -->
+          <div style="display:flex;gap:14px;background:{{ t.card }};border:1px solid {{ t.line }};border-left:3px solid #E5A55D;border-radius:14px;padding:20px;box-shadow:{{ t.shadow }}">
+            <span style="flex:none;width:30px;height:30px;border-radius:50%;background:rgba(229,165,93,.18);color:#B97A2E;display:flex;align-items:center;justify-content:center;font-weight:700">~</span>
+            <div style="flex:1">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><h3 style="font-family:'Montserrat';font-weight:700;letter-spacing:.04em;font-size:14px;color:{{ t.ink }}">ANAMNESES DE SONO SEM CONVERSÃO</h3><span style="font-size:11px;color:{{ t.inkFaint }};white-space:nowrap">há 1 h</span></div>
+              <p style="margin-top:7px;font-size:14px;line-height:1.6;color:{{ t.inkSoft }}">A área <strong style="color:{{ t.ink }};font-weight:700">Sono</strong> teve queda de 3 p.p. na conversão. Vale revisar a oferta de fórmula NOITE para esse público.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ===== EXPORT MODAL ===== -->
+  <sc-if value="{{ isExporting }}">
+    <div style="position:fixed;inset:0;z-index:90;background:rgba(35,25,4,.46);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;animation:pa-fadein .25s ease" onClick="{{ closeExport }}">
+      <div style="width:100%;max-width:380px;background:{{ t.card }};border:1px solid {{ t.line }};border-radius:18px;padding:32px;box-shadow:0 30px 70px rgba(35,25,4,.4);text-align:center" onClick="{{ stop }}">
+        <sc-if value="{{ exportGen }}" hint-placeholder-val="{{ true }}">
+          <div style="width:54px;height:54px;margin:0 auto;border:3px solid {{ t.line }};border-top-color:#446D41;border-radius:50%;animation:pa-spin .8s linear infinite"></div>
+          <h3 style="margin-top:22px;font-family:'Montserrat';font-weight:700;letter-spacing:.06em;font-size:15px;color:{{ t.ink }}">GERANDO SUA PLANILHA…</h3>
+          <p style="margin-top:8px;font-size:13px;color:{{ t.inkSoft }}">Consolidando {{ d.tentFmt }} registros do período selecionado.</p>
+        </sc-if>
+        <sc-if value="{{ exportReady }}">
+          <div style="width:54px;height:54px;margin:0 auto;border-radius:50%;background:rgba(68,109,65,.14);color:#446D41;display:flex;align-items:center;justify-content:center;animation:pa-pop .4s ease both">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h3 style="margin-top:22px;font-family:'Montserrat';font-weight:700;letter-spacing:.06em;font-size:15px;color:{{ t.ink }}">PLANILHA PRONTA</h3>
+          <p style="margin-top:8px;font-size:13px;color:{{ t.inkSoft }}">purissima_analytics_{{ d.fileTag }}.xlsx · 248 KB</p>
+          <button onClick="{{ closeExport }}" style="margin-top:20px;width:100%;height:46px;border:none;border-radius:11px;background:#446D41;color:#F3EEE7;font-family:'Montserrat';font-weight:700;letter-spacing:.1em;font-size:11px;cursor:pointer;transition:all .2s" style-hover="background:#3B5F39">BAIXAR PLANILHA</button>
+          <button onClick="{{ closeExport }}" style="margin-top:8px;width:100%;height:38px;border:none;background:transparent;color:{{ t.inkFaint }};font-family:'Montserrat';font-weight:600;letter-spacing:.08em;font-size:10px;cursor:pointer">FECHAR</button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- click-catcher for dropdowns -->
+  <sc-if value="{{ anyMenu }}">
+    <div style="position:fixed;inset:0;z-index:30" onClick="{{ closeMenus }}"></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light' | 'dark'&quot;}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'login',
+    theme: this.props.theme || 'light',
+    period: 'hoje',
+    plan: 'todos',
+    area: 'todas',
+    openMenu: null,
+    loading: false,
+    refetch: false,
+    detailMetric: 'recusa',
+    exportState: 'idle',
+    email: '',
+    senha: '',
+    chatQuery: 'quantas recusas por saldo insuficiente em junho?',
+    chatPhase: 'answered'
+  };
+
+  _timers = [];
+  componentWillUnmount(){ this._timers.forEach(clearTimeout); }
+  _later(fn,ms){ const id=setTimeout(fn,ms); this._timers.push(id); return id; }
+
+  nf(n){ return Math.round(n).toLocaleString('pt-BR'); }
+  money(n){ return 'R$ ' + Math.round(n).toLocaleString('pt-BR'); }
+  pct(x,dec){ if(dec===undefined)dec=1; return (x*100).toFixed(dec).replace('.',',')+'%'; }
+
+  doLogin(){ this.setState({screen:'dashboard',loading:true}); this._later(()=>this.setState({loading:false}),1050); }
+  goDash(){ this.setState({screen:'dashboard',openMenu:null}); }
+  goChat(){ this.setState({screen:'chat',openMenu:null}); }
+  goInsight(){ this.setState({screen:'insight',openMenu:null}); }
+  openRecusa(){ this.setState({screen:'detail',detailMetric:'recusa',openMenu:null}); this._refetch(); }
+  openFunil(){ this.setState({screen:'detail',detailMetric:'funil',openMenu:null}); this._refetch(); }
+  toggleTheme(){ this.setState(s=>({theme:s.theme==='light'?'dark':'light'})); }
+
+  _refetch(){ this.setState({refetch:true}); this._later(()=>this.setState({refetch:false}),480); }
+  setPeriod(k){ this.setState({period:k,openMenu:null}); this._refetch(); }
+  setPlan(k){ this.setState({plan:k,openMenu:null}); this._refetch(); }
+  setArea(k){ this.setState({area:k,openMenu:null}); this._refetch(); }
+  togglePeriod(){ this.setState(s=>({openMenu:s.openMenu==='period'?null:'period'})); }
+  togglePlan(){ this.setState(s=>({openMenu:s.openMenu==='plan'?null:'plan'})); }
+  toggleArea(){ this.setState(s=>({openMenu:s.openMenu==='area'?null:'area'})); }
+  closeMenus(){ this.setState({openMenu:null}); }
+
+  runExport(){ this.setState({exportState:'gen',openMenu:null}); this._later(()=>this.setState({exportState:'ready'}),1850); }
+  closeExport(){ this.setState({exportState:'idle'}); }
+
+  askChat(){ this.setState({chatPhase:'thinking'}); this._later(()=>this.setState({chatPhase:'answered'}),1100); }
+
+  theme(){
+    if(this.state.theme==='dark'){
+      return {
+        bg:'#352608', card:'#43320F', headerBg:'rgba(48,34,8,.82)', headerBgSolid:'#322307',
+        ink:'#F0E8E0', inkSoft:'rgba(240,232,224,.66)', inkFaint:'rgba(240,232,224,.42)',
+        line:'rgba(240,232,224,.13)', lineStrong:'rgba(240,232,224,.26)',
+        track:'rgba(240,232,224,.09)', thead:'rgba(240,232,224,.05)', hoverBg:'rgba(240,232,224,.06)',
+        sk:'linear-gradient(90deg,rgba(240,232,224,.06),rgba(240,232,224,.14),rgba(240,232,224,.06))',
+        shadow:'0 1px 2px rgba(0,0,0,.28),0 12px 30px rgba(0,0,0,.26)',
+        menuShadow:'0 16px 40px rgba(0,0,0,.4)',
+        sparkFill:'rgba(109,174,104,.16)',
+        logo:'assets/logo-light.svg',
+        uniFilter:'filter:brightness(0) saturate(100%) invert(91%) sepia(13%) saturate(180%) hue-rotate(345deg) brightness(98%)'
+      };
+    }
+    return {
+      bg:'#E6DDCE', card:'#F3EEE7', headerBg:'rgba(243,238,231,.82)', headerBgSolid:'#F3EEE7',
+      ink:'#3D2C06', inkSoft:'rgba(61,44,6,.62)', inkFaint:'rgba(61,44,6,.40)',
+      line:'rgba(61,44,6,.10)', lineStrong:'rgba(61,44,6,.20)',
+      track:'rgba(61,44,6,.08)', thead:'rgba(61,44,6,.035)', hoverBg:'rgba(61,44,6,.045)',
+      sk:'linear-gradient(90deg,rgba(61,44,6,.05),rgba(61,44,6,.12),rgba(61,44,6,.05))',
+      shadow:'0 1px 2px rgba(61,44,6,.05),0 10px 26px rgba(61,44,6,.05)',
+      menuShadow:'0 16px 40px rgba(61,44,6,.16)',
+      sparkFill:'rgba(68,109,65,.10)',
+      logo:'assets/logo-dark.svg',
+      uniFilter:''
+    };
+  }
+
+  getData(){
+    const P = {hoje:{mult:1,tag:'HOJE',vsl:'vs. ontem',vs:0.082,rvs:0.041},'7d':{mult:6.92,tag:'7 DIAS',vsl:'vs. 7d ant.',vs:0.061,rvs:0.028},'30d':{mult:29.3,tag:'30 DIAS',vsl:'vs. mês ant.',vs:0.124,rvs:0.052},'90d':{mult:85.4,tag:'90 DIAS',vsl:'vs. trim. ant.',vs:0.187,rvs:0.039}}[this.state.period];
+    const PL = {todos:{share:1,conv:0,ltv:1480,label:'TODOS OS PLANOS'},essencial:{share:0.31,conv:-0.045,ltv:980,label:'ESSENCIAL'},avancado:{share:0.41,conv:0.012,ltv:1560,label:'AVANÇADO'},premium:{share:0.28,conv:0.062,ltv:2240,label:'PREMIUM'}}[this.state.plan];
+    const AR = {todas:{conv:0,label:'TODAS AS ÁREAS'},sono:{conv:-0.028,label:'SONO'},alimentacao:{conv:-0.006,label:'ALIMENTAÇÃO'},emagrecimento:{conv:0.018,label:'EMAGRECIMENTO'},energia:{conv:0.015,label:'ENERGIA'},imunidade:{conv:0.004,label:'IMUNIDADE'}}[this.state.area];
+
+    const tent = Math.round(1184*P.mult*PL.share);
+    let conv = 0.686 + PL.conv + (this.state.screen==='detail'?AR.conv:0);
+    const aprov = Math.round(tent*conv);
+    const recus = tent - aprov;
+    conv = aprov/tent;
+
+    const seriesColors = ['#446D41','#8E4F1E','#1D3562','#E5A55D','#6D2414','#AA805A','#5D275F','#69BBE4'];
+
+    // funil
+    const fStages = [['ANAMNESE',tent],['PEDIDO',Math.round(tent*0.80)],['COBRANÇA',Math.round(tent*0.73)],['ASSINATURA',aprov]];
+    const fColors = ['#1D3562','#8E4F1E','#E5A55D','#446D41'];
+    const funil = fStages.map((s,i)=>({k:s[0],vFmt:this.nf(s[1]),pct:this.pct(s[1]/tent,0),w:(s[1]/tent*100).toFixed(1)+'%',color:fColors[i]}));
+
+    // motivos
+    const mDefs = [['Saldo insuficiente',0.41],['Cartão expirado',0.23],['Limite excedido',0.18],['Cartão bloqueado',0.11],['Erro de rede',0.07]];
+    const mColors = ['#B21F32','#8E4F1E','#E5A55D','#AA805A','#69BBE4'];
+    const motivos = mDefs.map((m,i)=>({label:m[0],pct:this.pct(m[1],0),countFmt:this.nf(recus*m[1]),w:(m[1]*100).toFixed(0)+'%',color:mColors[i]}));
+
+    // planos
+    let planDefs;
+    if(this.state.plan==='todos'){
+      planDefs=[['Premium · Trimestral',0.21],['Avançado · Mensal',0.17],['Premium · Semestral',0.14],['Essencial · Trimestral',0.12],['Avançado · Trimestral',0.11],['Essencial · Mensal',0.09]];
+    } else {
+      const nm = PL.label.charAt(0)+PL.label.slice(1).toLowerCase();
+      planDefs=[[nm+' · Trimestral',0.44],[nm+' · Mensal',0.33],[nm+' · Semestral',0.23]];
+    }
+    const planos = planDefs.map((p,i)=>({rank:(i+1), name:p[0], share:this.pct(p[1],0), color:seriesColors[i%seriesColors.length]}));
+
+    // retentativas
+    const rDefs=[['1 TENTATIVA',0.64],['2 TENTATIVAS',0.24],['3 TENTATIVAS',0.09],['4+ TENTATIVAS',0.03]];
+    const rColors=['#446D41','#8E4F1E','#E5A55D','#B21F32'];
+    const retent=rDefs.map((r,i)=>({k:r[0],pct:this.pct(r[1],0),w:(r[1]*100).toFixed(0)+'%',color:rColors[i]}));
+
+    // sparkline ltv (rising)
+    const ltvArr=[0.62,0.6,0.66,0.7,0.68,0.74,0.79,0.83,0.88,0.92,0.97,1];
+    const sl=this.spark(ltvArr,104,34);
+
+    // detail
+    let detailBars, detailRows, detailTitle, detailColLabel, detailTotal;
+    if(this.state.detailMetric==='funil'){
+      detailTitle='FUNIL ANAMNESE → ASSINATURA';
+      detailColLabel='ETAPA';
+      const maxv=tent;
+      detailBars=fStages.map((s,i)=>({label:s[0],pct:this.pct(s[1]/tent,0),h:(s[1]/maxv*100).toFixed(1)+'%',color:fColors[i]}));
+      const conv2=[1,0.80,0.73,aprov/tent];
+      detailRows=fStages.map((s,i)=>({label:s[0].charAt(0)+s[0].slice(1).toLowerCase(),color:fColors[i],count:this.nf(s[1]),pct:this.pct(s[1]/tent,1),delta:(i===0?'—':'-'+((conv2[i-1]-conv2[i])*100).toFixed(0)+' p.p.'),deltaColor:(i===0?this.theme().inkFaint:'#B21F32')}));
+      detailTotal=this.nf(tent);
+    } else {
+      detailTitle='MOTIVOS DE RECUSA';
+      detailColLabel='MOTIVO';
+      const maxp=0.41;
+      detailBars=mDefs.map((m,i)=>({label:m[0],pct:this.pct(m[1],0),h:(m[1]/maxp*100).toFixed(1)+'%',color:mColors[i]}));
+      const deltas=['+18%','-4%','+6%','+2%','-11%'];
+      const dcol=['#B21F32','#446D41','#B21F32','#B21F32','#446D41'];
+      detailRows=mDefs.map((m,i)=>({label:m[0],color:mColors[i],count:this.nf(recus*m[1]),pct:this.pct(m[1],1),delta:deltas[i],deltaColor:dcol[i]}));
+      detailTotal=this.nf(recus);
+    }
+
+    return {
+      periodLabel:P.tag, periodTag:P.tag, planLabel:PL.label, areaLabel:AR.label,
+      tentFmt:this.nf(tent), aprovFmt:this.nf(aprov), recusFmt:this.nf(recus),
+      convFmt:this.pct(conv,1), convW:(conv*100).toFixed(1)+'%',
+      convDash:(conv*326.7).toFixed(1)+' 326.7',
+      vsFmt:this.pct(P.vs,1), vsLabel:P.vsl, recusVs:this.pct(P.rvs,1),
+      ltvFmt:this.money(PL.ltv), ltvVs:'8,4%',
+      sparkLtv:sl.line, sparkLtvArea:sl.area,
+      funil, motivos, planos, retent,
+      detailBars, detailRows, detailTitle, detailColLabel, detailTotal,
+      fileTag:P.tag.toLowerCase().replace(' ','')
+    };
+  }
+
+  spark(arr,w,h){
+    const max=Math.max(...arr), min=Math.min(...arr), span=(max-min)||1;
+    const pts=arr.map((v,i)=>[(i/(arr.length-1))*w,(h-((v-min)/span)*(h-4))-2]);
+    const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    const area=line+` L${w} ${h} L0 ${h} Z`;
+    return {line,area};
+  }
+
+  mkOpts(defs, current, setter){
+    const t=this.theme();
+    return defs.map(o=>({label:o[1], onClick:()=>setter(o[0]), check:current===o[0]?'✓':'', ink:current===o[0]?'#446D41':t.ink, bg:current===o[0]?t.hoverBg:'transparent'}));
+  }
+
+  renderVals(){
+    const s=this.state, t=this.theme(), d=this.getData();
+    const screen=s.screen;
+    const isApp = screen!=='login';
+    return {
+      t, d,
+      isLogin: screen==='login',
+      isDarkTheme: s.theme==='dark',
+      isLightTheme: s.theme!=='dark',
+      isApp,
+      isDashboard: screen==='dashboard',
+      isDetail: screen==='detail',
+      isChat: screen==='chat',
+      isInsight: screen==='insight',
+      loading: s.loading,
+      loaded: !s.loading,
+      gridOpacity: s.refetch?0.35:1,
+      themeIcon: s.theme==='light'?'☾':'☀',
+      // nav active styling
+      navDashBg: screen==='dashboard'||screen==='detail'?t.hoverBg:'transparent',
+      navDashInk: screen==='dashboard'||screen==='detail'?t.ink:t.inkSoft,
+      navChatBg: screen==='chat'?t.hoverBg:'transparent',
+      navChatInk: screen==='chat'?t.ink:t.inkSoft,
+      // menus
+      menuPeriod: s.openMenu==='period',
+      menuPlan: s.openMenu==='plan',
+      menuArea: s.openMenu==='area',
+      anyMenu: !!s.openMenu,
+      periodOpts: this.mkOpts([['hoje','HOJE'],['7d','7 DIAS'],['30d','30 DIAS'],['90d','90 DIAS']], s.period, k=>this.setPeriod(k)),
+      planOpts: this.mkOpts([['todos','TODOS OS PLANOS'],['essencial','ESSENCIAL'],['avancado','AVANÇADO'],['premium','PREMIUM']], s.plan, k=>this.setPlan(k)),
+      areaOpts: this.mkOpts([['todas','TODAS AS ÁREAS'],['sono','SONO'],['alimentacao','ALIMENTAÇÃO'],['emagrecimento','EMAGRECIMENTO'],['energia','ENERGIA'],['imunidade','IMUNIDADE']], s.area, k=>this.setArea(k)),
+      // detail
+      detailTitle: d.detailTitle, detailColLabel: d.detailColLabel,
+      // chat
+      chatQuery: s.chatQuery,
+      chatThinking: s.chatPhase==='thinking',
+      chatAnswered: s.chatPhase==='answered',
+      chatChips: [
+        {label:'Planos mais vendidos em 30 dias', onClick:()=>this.setState({chatQuery:'planos mais vendidos em 30 dias',chatPhase:'answered'})},
+        {label:'LTV médio por plano', onClick:()=>this.setState({chatQuery:'ltv médio por plano',chatPhase:'answered'})},
+        {label:'Conversão da anamnese de sono', onClick:()=>this.setState({chatQuery:'conversão da anamnese de sono',chatPhase:'answered'})}
+      ],
+      chatBars: [
+        {label:'JAN',v:'2.9k',h:'48%',color:'#AA805A'},
+        {label:'FEV',v:'3.1k',h:'52%',color:'#AA805A'},
+        {label:'MAR',v:'2.7k',h:'45%',color:'#AA805A'},
+        {label:'ABR',v:'3.4k',h:'58%',color:'#8E4F1E'},
+        {label:'MAI',v:'3.7k',h:'63%',color:'#8E4F1E'},
+        {label:'JUN',v:'4.3k',h:'100%',color:'#B21F32'}
+      ],
+      // export
+      isExporting: s.exportState!=='idle',
+      exportGen: s.exportState==='gen',
+      exportReady: s.exportState==='ready',
+      // handlers
+      doLogin:()=>this.doLogin(),
+      goDash:()=>this.goDash(), goChat:()=>this.goChat(), goInsight:()=>this.goInsight(),
+      openRecusa:()=>this.openRecusa(), openFunil:()=>this.openFunil(),
+      toggleTheme:()=>this.toggleTheme(),
+      togglePeriod:()=>this.togglePeriod(), togglePlan:()=>this.togglePlan(), toggleArea:()=>this.toggleArea(),
+      closeMenus:()=>this.closeMenus(),
+      runExport:()=>this.runExport(), closeExport:()=>this.closeExport(),
+      askChat:()=>this.askChat(),
+      onEmail:(e)=>this.setState({email:e.target.value}),
+      onSenha:(e)=>this.setState({senha:e.target.value}),
+      onChatInput:(e)=>this.setState({chatQuery:e.target.value}),
+      email:s.email, senha:s.senha,
+      stop:(e)=>e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>
